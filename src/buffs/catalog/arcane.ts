@@ -1,0 +1,166 @@
+import type { Buff } from '../types';
+
+// arcane buffs. Owned by the arcane implementer. Append entries here.
+export const ARCANE: Buff[] = [
+  // ── 1st-level spells ───────────────────────────────────────────────────────
+  {
+    id: 'absorb-elements',
+    name: 'Absorb Elements',
+    classes: ['Wizard', 'Sorcerer', 'Fighter: Eldritch Knight', 'Rogue: Arcane Trickster'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Reaction: resistance to triggering damage type until start of next turn; first melee attack before end of next turn deals +1d6 of that element per slot level (1st = 1d6, 2nd = 2d6, …)',
+  },
+  {
+    id: 'gift-of-alacrity',
+    name: 'Gift of Alacrity',
+    classes: ['Wizard'],
+    concentration: true,
+    modifiers: [],
+    reminder: '+1d8 to initiative rolls for 8 hours',
+  },
+  {
+    id: 'silvery-barbs',
+    name: 'Silvery Barbs',
+    classes: ['Wizard', 'Sorcerer', 'Bard'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Reaction when a creature succeeds on an attack, check, or save: it rerolls and takes the lower result; one creature of your choice gains advantage on its next attack, check, or save (must use within 1 round)',
+  },
+  // ── 2nd-level spells ───────────────────────────────────────────────────────
+  {
+    id: 'alter-self',
+    name: 'Alter Self',
+    classes: ['Wizard', 'Sorcerer'],
+    concentration: true,
+    modifiers: [],
+    reminder: 'Choose: Aquatic Adaptation (swim speed = walking speed, breathe water), Natural Weapons (1d6+STR melee, magical), or Change Appearance (cosmetic)',
+  },
+  {
+    id: 'kinetic-jaunt',
+    name: 'Kinetic Jaunt',
+    classes: ['Wizard', 'Sorcerer', 'Artificer'],
+    concentration: true,
+    modifiers: [{ stat: 'speed', op: 'add', value: 10 }],
+    reminder: 'Can move through other creatures\' spaces (counts as difficult terrain for them); opportunity attacks against you have disadvantage',
+  },
+  // ── 3rd-level spells ───────────────────────────────────────────────────────
+  {
+    id: 'blink',
+    name: 'Blink',
+    classes: ['Wizard', 'Sorcerer'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'End of each turn, roll d10: on 11+ shift to Ethereal Plane until start of next turn (non-ethereal attacks can\'t reach you)',
+  },
+  {
+    id: 'intellect-fortress',
+    name: 'Intellect Fortress',
+    classes: ['Wizard', 'Sorcerer', 'Warlock', 'Artificer'],
+    concentration: true,
+    modifiers: [],
+    reminder: 'Resistance to psychic damage; advantage on INT, WIS, and CHA saving throws. Upcast: +1 additional creature per slot above 3rd',
+  },
+  // ── 5th-level spells ───────────────────────────────────────────────────────
+  {
+    id: 'skill-empowerment',
+    name: 'Skill Empowerment',
+    classes: ['Wizard', 'Sorcerer', 'Bard', 'Artificer'],
+    concentration: true,
+    modifiers: [],
+    reminder: 'Target gains expertise (double proficiency bonus) in one skill they are already proficient in',
+  },
+  // ── 6th-level spells ───────────────────────────────────────────────────────
+  {
+    id: 'globe-of-invulnerability',
+    name: 'Globe of Invulnerability',
+    classes: ['Wizard', 'Sorcerer'],
+    concentration: true,
+    modifiers: [],
+    reminder: '10-ft sphere around caster: spells of 5th level or lower cast from outside can\'t affect creatures or objects inside. Upcast: +1 blocked spell level per slot above 6th',
+  },
+  {
+    id: 'true-seeing',
+    name: 'True Seeing',
+    classes: ['Wizard', 'Sorcerer', 'Cleric', 'Bard', 'Warlock'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Truesight 120 ft: see invisible creatures, see through illusions, detect original forms of shapechangers/polymorphed creatures, see into Ethereal Plane 60 ft. Duration: 1 hour',
+  },
+  // ── Sorcerer class / subclass features ────────────────────────────────────
+  {
+    id: 'tides-of-chaos',
+    name: 'Tides of Chaos',
+    classes: ['Sorcerer: Wild Magic'],
+    concentration: false,
+    modifiers: [],
+    reminder: '1× per long rest: gain advantage on one attack roll, ability check, or saving throw (single use; recharges when DM triggers a Wild Magic Surge)',
+  },
+  {
+    id: 'elemental-affinity',
+    name: 'Elemental Affinity',
+    classes: ['Sorcerer: Draconic Bloodline'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Add CHA modifier to one damage roll of spells matching your draconic ancestor\'s damage type; optionally spend 1 sorcery point to gain resistance to that damage type for 1 hour',
+  },
+  {
+    id: 'heart-of-the-storm',
+    name: 'Heart of the Storm',
+    classes: ['Sorcerer: Storm Sorcery'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Permanent resistance to lightning damage and thunder damage',
+  },
+  {
+    id: 'otherworldly-wings',
+    name: 'Otherworldly Wings',
+    classes: ['Sorcerer: Divine Soul'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Bonus action: gain flying speed equal to walking speed (if no room for wings, walking speed +30 ft instead); can be activated and dismissed freely',
+  },
+  {
+    id: 'umbral-form',
+    name: 'Umbral Form',
+    classes: ['Sorcerer: Shadow Magic'],
+    concentration: false,
+    modifiers: [],
+    reminder: '1 minute (6 SP): resistance to all damage types except radiant and force; can move through creatures and objects as difficult terrain (5 force damage if you end your turn inside an object)',
+  },
+  // ── Wizard class / subclass features ──────────────────────────────────────
+  {
+    id: 'tactical-wit',
+    name: 'Tactical Wit',
+    classes: ['Wizard: War Magic'],
+    concentration: false,
+    modifiers: [{ stat: 'initiative', op: 'add', value: 'int' }],
+  },
+  {
+    id: 'durable-magic',
+    name: 'Durable Magic',
+    classes: ['Wizard: War Magic'],
+    concentration: false,
+    modifiers: [
+      { stat: 'ac', op: 'add', value: 2 },
+      { stat: 'save', op: 'add', value: 2 },
+    ],
+    reminder: 'Conditional: bonuses apply only while you are maintaining concentration on a spell',
+  },
+  {
+    id: 'empowered-evocation',
+    name: 'Empowered Evocation',
+    classes: ['Wizard: School of Evocation'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Add INT modifier to one damage roll of each Wizard evocation spell you cast',
+  },
+  {
+    id: 'inured-to-undeath',
+    name: 'Inured to Undeath',
+    classes: ['Wizard: School of Necromancy'],
+    concentration: false,
+    modifiers: [],
+    reminder: 'Resistance to necrotic damage; your maximum HP cannot be reduced (e.g., immune to wight Life Drain\'s max-HP reduction)',
+  },
+];

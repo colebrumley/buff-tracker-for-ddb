@@ -1,0 +1,9 @@
+node_modules/
+.wxt/
+dist/
+*.zip
+stats.html
+
+# Local D&D Beyond reference page download (selector reference, not for the repo)
+*Character Sheet - D&D Beyond.html
+*Character Sheet - D&D Beyond_files/

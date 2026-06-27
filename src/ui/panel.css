@@ -1,0 +1,350 @@
+/* Injected buff-tracker sidebar. Uses D&D Beyond's own CSS custom properties
+   where available so it reads as native, with sensible fallbacks. */
+
+/* Root is a zero-width, full-height positioning context anchored to the right
+   edge. It has no transform, so the dock can be positioned/dragged freely. */
+.ddbbt-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 100vh;
+  z-index: 100000;
+  font-family: var(--font-family-base, 'Roboto Condensed', sans-serif);
+}
+
+/* Shell — the expandable panel itself. */
+.ddbbt-shell {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  max-width: 85vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--theme-background, #fff);
+  color: var(--theme-color, #242528);
+  border-left: 1px solid var(--theme-subtle, #d4d4d4);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+}
+.ddbbt-sidebar.ddbbt-collapsed .ddbbt-shell {
+  display: none;
+}
+
+/* Dock — draggable tab + active-buff summary, shown only when collapsed. */
+.ddbbt-dock {
+  position: absolute;
+  top: 96px;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.ddbbt-sidebar.ddbbt-collapsed .ddbbt-dock {
+  display: flex;
+}
+.ddbbt-tab {
+  width: 34px;
+  height: 44px;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  background: var(--color-primary, #c53131);
+  color: #fff;
+  font-size: 18px;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: -2px 1px 5px rgba(0, 0, 0, 0.25);
+}
+.ddbbt-tab:active {
+  cursor: grabbing;
+}
+
+/* Collapsed summary chips, e.g. "+2 AC", "+1 Longbow". */
+.ddbbt-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.ddbbt-summary-chip {
+  background: #242528;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 4px 0 0 4px;
+  white-space: nowrap;
+  box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.ddbbt-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--color-primary, #c53131);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.ddbbt-header .ddbbt-count {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ddbbt-header .ddbbt-count:empty {
+  display: none;
+}
+.ddbbt-collapse {
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.ddbbt-collapse:hover {
+  opacity: 1;
+}
+
+.ddbbt-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px 24px;
+}
+
+.ddbbt-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin: 6px 0 6px;
+}
+
+/* Active buffs list */
+.ddbbt-active-list {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ddbbt-active-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--theme-subtle, #f0f0f0);
+}
+.ddbbt-active-name {
+  font-weight: 600;
+}
+.ddbbt-active-item .ddbbt-reminder {
+  flex-basis: 100%;
+  opacity: 0.7;
+  font-style: italic;
+  font-size: 12px;
+}
+.ddbbt-remove {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.6;
+}
+.ddbbt-remove:hover {
+  opacity: 1;
+  color: var(--color-primary, #c53131);
+}
+.ddbbt-empty {
+  font-size: 13px;
+  opacity: 0.55;
+}
+
+/* Weapon picker shown on weapon-targeting active buffs (e.g. Magic Weapon). */
+.ddbbt-weapon-select {
+  flex-basis: 100%;
+  margin-top: 4px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 4px;
+  border: 1px solid var(--theme-subtle, #c0c0c0);
+  border-radius: 4px;
+  background: var(--theme-background, #fff);
+  color: inherit;
+}
+
+/* Search box */
+.ddbbt-search-wrap {
+  position: relative;
+  margin: 4px 0 2px;
+}
+.ddbbt-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 28px 7px 10px; /* room for the clear button */
+  font-family: inherit;
+  font-size: 13px;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  /* Force a light field — D&D Beyond's theme vars can render this dark. */
+  background: #ffffff !important;
+  color: #242528 !important;
+}
+.ddbbt-search::placeholder {
+  color: #8a8a8a !important;
+  opacity: 1;
+}
+.ddbbt-search:focus {
+  outline: none;
+  border-color: var(--color-primary, #c53131);
+}
+/* Hide the browser's native search clear control; we provide our own. */
+.ddbbt-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.ddbbt-search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #8a8a8a;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ddbbt-search-clear:hover {
+  color: var(--color-primary, #c53131);
+}
+
+/* Hidden by the search filter. */
+.ddbbt-hidden {
+  display: none !important;
+}
+
+/* Per-class collapsible sections */
+.ddbbt-class-section {
+  border-top: 1px solid var(--theme-subtle, #e2e2e2);
+  margin-top: 8px;
+  padding-top: 4px;
+}
+.ddbbt-class-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+.ddbbt-chevron {
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+.ddbbt-class-section.ddbbt-section-collapsed .ddbbt-chevron {
+  transform: rotate(-90deg);
+}
+.ddbbt-class-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 0 8px;
+}
+.ddbbt-class-section.ddbbt-section-collapsed .ddbbt-class-content {
+  display: none;
+}
+/* While searching, force-expand sections that have matches, even if collapsed. */
+.ddbbt-class-section.ddbbt-search-open .ddbbt-class-content {
+  display: block;
+}
+
+/* Subclass / infusion / invocation divider inside a class section. */
+.ddbbt-subgroup {
+  margin-top: 8px;
+}
+.ddbbt-subgroup-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.5;
+  margin: 0 0 4px;
+  padding-left: 2px;
+}
+
+.ddbbt-buff-btn {
+  border: 1px solid var(--theme-subtle, #c0c0c0);
+  background: var(--theme-background, #f4f4f4);
+  color: inherit;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.1s ease;
+}
+.ddbbt-buff-btn:hover {
+  background: var(--theme-subtle, #e6e6e6);
+}
+.ddbbt-buff-btn.ddbbt-active {
+  background: var(--color-primary, #c53131);
+  border-color: var(--color-primary, #c53131);
+  color: #fff;
+}
+
+.ddbbt-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* Marker applied to overridden stat values on the sheet itself. */
+.ddbbt-modified {
+  color: var(--color-primary, #c53131) !important;
+}
+.ddbbt-modified::after {
+  content: '✦';
+  font-size: 0.5em;
+  vertical-align: super;
+  margin-left: 1px;
+}

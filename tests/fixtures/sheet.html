@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Test Character Sheet</title></head>
+<body>
+  <!-- Minimal but structurally realistic D&D Beyond character sheet fragment.
+       Class names use the stable ddbc-/ct- BEM prefixes read by selectors.ts. -->
+  <div class="ct-character-sheet">
+
+    <!-- Armor Class box -->
+    <div class="ddbc-armor-class-box__value">15</div>
+
+    <!-- Speed box — includes the " ft." unit that writeValue must preserve -->
+    <div class="ddbc-speed-box__box-value">30 ft.</div>
+
+    <!-- Ability scores — one block per ability; code searches for DEX by abbr text -->
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">STR</span>
+      <span class="ddbc-ability-summary__primary">+1</span>
+    </div>
+
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">DEX</span>
+      <span class="ddbc-ability-summary__primary">+3</span>
+    </div>
+
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">CON</span>
+      <span class="ddbc-ability-summary__primary">+2</span>
+    </div>
+
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">INT</span>
+      <span class="ddbc-ability-summary__primary">+0</span>
+    </div>
+
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">WIS</span>
+      <span class="ddbc-ability-summary__primary">+0</span>
+    </div>
+
+    <div class="ddbc-ability-summary">
+      <span class="ddbc-ability-summary__abbr">CHA</span>
+      <span class="ddbc-ability-summary__primary">+1</span>
+    </div>
+
+  </div>
+</body>
+</html>
